@@ -54,7 +54,10 @@ type NeocityFile = {
   path: string;
   created_at: string;
   updated_at: string;
-} & ({ is_directory: true } | { is_directory: false; size: number; sha1_hash: string });
+} & (
+  | { is_directory: true }
+  | { is_directory: false; size: number; sha1_hash: string }
+);
 
 type NeocityListResponse = NeocityResponse<{ files: NeocityFile[] }>;
 
@@ -161,6 +164,12 @@ if (fileToUpload.length === 0) {
   console.log("No file to upload");
   process.exit(0);
 }
+
+console.log(
+  "Uploading ${fileToUpload.length} files:",
+  "\n",
+  fileToUpload.map((x) => x.path).join("\n"),
+);
 
 const fileFormData = new FormData();
 for (const file of fileToUpload) {
