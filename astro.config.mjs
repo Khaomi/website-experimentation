@@ -3,16 +3,14 @@ import { execSync } from 'node:child_process';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const branchName = execSync('git rev-parse --abbrev-ref HEAD').toString().trim();
+const branchName = process.env.GITHUB_HEAD_REF ?? process.env.GITHUB_REF_NAME ?? execSync('git rev-parse --abbrev-ref HEAD').toString().trim();
 const commitHash = execSync('git rev-parse HEAD').toString().trim();
 const isStaging = (() => {
   try {
-    execSync("git diff --cached --quiet", { stdio: "ignore" });
+    execSync('git diff --cached --quiet', { stdio: 'ignore' });
+    return false;
+  } catch {
     return true;
-  } catch (err) {
-    // @ts-expect-error
-    if (err.status === 1) return true;
-    throw err;
   }
 })();
 
