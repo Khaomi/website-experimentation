@@ -10,7 +10,7 @@ if (!API_KEY) {
 const args = process.argv.slice(2) ?? [];
 
 if (!args[0]) {
-  console.error("Usage: bun publish-neocities.js <path-to-upload-folder>");
+  console.error("Usage: bun publish-neocities.ts <path-to-upload-folder>");
   process.exit(-1);
 }
 
