@@ -16,6 +16,17 @@ body {
   background-color: #000000;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /*  Not needed, but still useful for explicit */
+  z-index: -1;
+  background: url("/images/avali.webp") repeat 0 0 / 128px;
+  opacity: 15%;
+  pointer-events: none;
+}
+
 .main-box-padding {
   padding-top: 5rem;
   padding-bottom: 5rem;
