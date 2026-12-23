@@ -54,7 +54,7 @@ type NeocityFile = {
   path: string;
   created_at: string;
   updated_at: string;
-} & ({ is_directory: true } | { is_directory: false; sha1_hash: string });
+} & ({ is_directory: true } | { is_directory: false; size: number; sha1_hash: string });
 
 type NeocityListResponse = NeocityResponse<{ files: NeocityFile[] }>;
 
