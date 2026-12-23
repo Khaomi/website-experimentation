@@ -24,3 +24,5 @@ jobs:
 
       - name: Upload web
         run: bun publish-neocities.ts dist
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
