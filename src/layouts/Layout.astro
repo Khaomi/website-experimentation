@@ -7,6 +7,7 @@ interface Props {
 import "../styles/global.css";
 
 import headerImage from "../images/header.gif";
+import avaliImage from "../images/avali.png";
 import { Image } from "astro:assets";
 
 const { title } = Astro.props;
@@ -22,8 +23,9 @@ const { title } = Astro.props;
         <link rel="sitemap" href="/sitemap-index.xml" />
 
         {/* To add or not to add SEO tag.... */}
+
     </head>
-    <body>
+    <body style={`--avali-bg: url("${avaliImage.src}");`}>
         <div class="flex flex-center main-box-padding flex-vertical">
             <header>
                 <Image
@@ -51,3 +53,15 @@ const { title } = Astro.props;
         </div>
     </body>
 </html>
+
+<style is:global>
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: var(--avali-bg) repeat 0 0 / 128px;
+        opacity: 0.15;
+        pointer-events: none;
+    }
+</style>
