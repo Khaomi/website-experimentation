@@ -1,0 +1,53 @@
+---
+interface Props {
+    title?: string;
+}
+
+////////////////////////////////////
+import "../styles/global.css";
+
+import headerImage from "../images/header.gif";
+import { Image } from "astro:assets";
+
+const { title } = Astro.props;
+---
+
+<html lang="en">
+    <head>
+        <title>{title ?? "khaomi.dev"}</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Consume extra bytes, but whatever */}
+        <meta name="generator" content={Astro.generator} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+
+        {/* To add or not to add SEO tag.... */}
+    </head>
+    <body>
+        <div class="flex flex-center main-box-padding flex-vertical">
+            <header>
+                <Image
+                    src={headerImage}
+                    alt="A text with burning effect that said 'Khaomi'"
+                />
+            </header>
+            <div class="flex flex-vertical flex-gap">
+                <div class="flex flex-horitzontal flex-gap">
+                    <a href="/">Home</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="flex flex-horitzontal flex-gap">
+                    <div>Personal Info</div>
+                    <div>
+                        {/* Content */}
+                        <slot />
+                    </div>
+                    <div>Misc / webreing / badge</div>
+                </div>
+                <footer>
+                    <div>Footer</div>
+                </footer>
+            </div>
+        </div>
+    </body>
+</html>

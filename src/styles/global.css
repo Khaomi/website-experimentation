@@ -1,0 +1,74 @@
+/* Debugging */
+* { outline: 1px solid red; }
+
+/* Remove browser's annoying defaults */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Comic Sans MS", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fefefe;
+  min-height: 100vh;
+  min-width: 100vw;
+  background-color: #000000;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /*  Not needed, but still useful for explicit */
+  z-index: -1;
+  background: url("/images/avali.png") repeat 0 0 / 128px;
+  opacity: 15%;
+  pointer-events: none;
+}
+
+.main-box-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.content-padding {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.content-box-border {
+  /* border: 5px solid #000000; */
+  border-radius: 3px;
+  /* Controls the size of the cut */
+  corner-shape: bevel
+}
+
+.content-box-background {
+  background-color: #333333;
+}
+
+.flex {
+  display:flex
+}
+
+.flex-horizontal {
+  flex-direction: row;
+}
+
+.flex-vertical {
+  flex-direction: column;
+
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
+/* Standard gap for consistency */
+.flex-gap {
+  gap: 8px
+}
